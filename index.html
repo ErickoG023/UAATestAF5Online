@@ -3,1049 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplicador de Test AF5</title>
-    <!-- Carga de Tailwind CSS -->
+    <title>Test de Frases Incompletas de Sacks (SSCT)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Carga de Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Fuente Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* === MODIFICADO: TEMA OSCURO === */
-        
-        /* Estilo base */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111827; /* bg-gray-900 */
-            color: #d1d5db; /* text-gray-300 */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; }
+            .print-break { page-break-after: always; }
+            .print-avoid-break { page-break-inside: avoid; }
         }
-
-        /* Contenedor principal */
-        .main-container {
-            background-color: #1f2937; /* bg-gray-800 */
-        }
-        
-        /* Títulos y textos principales */
-        .text-main { color: #f3f4f6; } /* text-gray-100 */
-        .text-secondary { color: #d1d5db; } /* text-gray-300 */
-        .text-subtle { color: #9ca3af; } /* text-gray-400 */
-
-
-        /* Botón deshabilitado */
-        .btn-disabled {
-            background-color: #4b5563; /* bg-gray-600 */
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-
-        /* Estilo para inputs de texto (usado en demográficos) */
-        .form-input {
-            display: block;
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #4b5563; /* border-gray-600 */
-            background-color: #374151; /* bg-gray-700 */
-            color: #f9fafb; /* text-gray-50 */
-            border-radius: 0.5rem; /* rounded-lg */
-            font-size: 1rem;
-            transition: border-color 0.2s ease-in-out;
-        }
-        .form-input:focus {
-            outline: none;
-            border-color: #3b82f6; /* focus:border-blue-500 */
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* Sombra de foco sutil */
-        }
-        
-        /* CSS: Para el input de número */
-        .number-input-display {
-            width: 150px; 
-            padding: 0.5rem;
-            font-size: 3rem; /* text-5xl */
-            font-weight: 700; /* font-bold */
-            text-align: center;
-            border: 2px solid #4b5563; /* border-gray-600 */
-            background-color: #374151; /* bg-gray-700 */
-            border-radius: 0.5rem; /* rounded-lg */
-            transition: all 0.2s ease;
-            color: #9ca3af; /* text-gray-400 */
-        }
-        .number-input-display:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-        }
-
-        /* Ocultar flechas en input[type=number] */
-        .number-input-display::-webkit-outer-spin-button,
-        .number-input-display::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        .number-input-display[type=number] {
-            -moz-appearance: textfield;
-        }
-
-        /* Colores de Feedback */
-        .accent-red-600 { accent-color: #dc2626; }
-        .accent-gray-500 { accent-color: #6b7280; }
-        .accent-blue-600 { accent-color: #2563eb; }
-        
-        .border-red-600 { border-color: #dc2626; }
-        .border-gray-500 { border-color: #6b7280; }
-        .border-blue-600 { border-color: #2563eb; }
-
-        .text-red-600 { color: #dc2626; }
-        .text-gray-500 { color: #6b7280; }
-        .text-blue-600 { color: #2563eb; }
-
-        /* Estilos del Modal */
-        .modal-overlay {
-            background-color: rgba(0, 0, 0, 0.7); /* Fondo más oscuro */
-            transition: opacity 0.3s ease-in-out;
-        }
-        .modal-container {
-            transition: all 0.3s ease-in-out;
-            transform: scale(0.95);
-            opacity: 0;
-            background-color: #1f2937; /* bg-gray-800 */
-        }
-        .modal-visible {
-            opacity: 1;
-            transform: scale(1);
-        }
-        
-        /* Barra de progreso y slider */
-        .progress-track {
-            background-color: #374151; /* bg-gray-700 */
-        }
-        .slider-track {
-            background-color: #374151; /* bg-gray-700 */
-        }
-        
-        /* Contenedor de consentimiento y resultados detallados */
-        .info-box {
-            background-color: #374151; /* bg-gray-700 */
-            border-color: #4b5563; /* border-gray-600 */
-        }
-
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen p-4">
+<body class="bg-gray-50 text-gray-800 font-sans p-4 md:p-8">
 
-    <!-- MODIFICADO: Añadida clase .main-container -->
-    <div class="max-w-2xl w-full p-6 sm:p-10 rounded-xl shadow-2xl main-container">
-
-        <!-- 1. Pantalla de Inicio (Instrucciones y Consentimiento) -->
-        <div id="start-screen">
-            <!-- MODIFICADO: Clases de texto -->
-            <h1 class="text-3xl font-bold text-center text-main mb-4">Test de Autoconcepto AF5</h1>
-            
-            <div class="text-lg text-secondary space-y-5 mb-8">
-                <p>
-                    A continuación, encontrarás 30 frases sobre tu forma de pensar y sentir. No hay respuestas "buenas" ni "malas".
-                </p>
-                <p>
-                    Para cada frase, elige un número del 1 al 99. Puedes hacerlo de dos formas:
-                </p>
-                <ul class="list-disc list-inside space-y-2">
-                    <li>Moviendo la <strong>barra deslizante</strong>.</li>
-                    <li>Escribiendo el número <strong>manualmente en la caja</strong>.</li>
-                </ul>
-                
-                <ul class="list-none space-y-2 pl-4 pt-2">
-                    <li><span class="font-bold text-red-600 text-xl">1</span> = Totalmente en Desacuerdo</li>
-                    <li><span class="font-bold text-gray-300 text-xl">50</span> = Neutral / Indiferente</li>
-                    <li><span class="font-bold text-blue-500 text-xl">99</span> = Totalmente de Acuerdo</li>
-                </ul>
-
-                <p class="font-semibold pt-2">Por ejemplo, con la frase "Disfruto la música":</p> <!-- Eliminada la 'V' errónea -->
-                <ul class="list-disc list-inside space-y-1">
-                    <li>Si estás <strong>muy de acuerdo</strong>, elige un número alto (ej. <span class="font-bold">94</span>).</li>
-                    <li>Si estás <strong>muy en desacuerdo</strong>, elige un número bajo (ej. <span class="font-bold">9</span>).</li>
-                </ul>
-                <p>
-                    Mueve la barra o escribe el número exacto que mejor se ajuste a tu criterio.
-                </p>
-            </div>
-
-            <!-- === SECCIÓN: CONSENTIMIENTO INFORMADO === -->
-            <!-- MODIFICADO: Clase .info-box -->
-            <div class="border p-4 rounded-lg mb-6 info-box">
-                <h3 class="font-semibold text-lg text-main mb-2">Consentimiento y Privacidad</h3>
-                <p class="text-sm text-subtle mb-4">
-                    Este es un ejercicio de autoconcepto. Sus resultados son confidenciales. 
-                    <strong>Sus datos se procesan localmente en su navegador y no se envían a ningún servidor.</strong> 
-                    Al finalizar, usted podrá exportar un archivo CSV con sus resultados.
-                </p>
-                <label for="consent-check" class="flex items-center">
-                    <input type="checkbox" id="consent-check" class="h-5 w-5 text-blue-600 rounded border-gray-500 bg-gray-600 focus:ring-blue-500">
-                    <span class="ml-3 text-base font-medium text-secondary">He leído y acepto participar.</span>
-                </label>
-            </div>
-            <!-- === FIN SECCIÓN === -->
-            
-            <button id="go-to-practice-1" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg text-xl font-semibold hover:bg-blue-700 transition-all shadow-lg btn-disabled" disabled>
-                Siguiente (Ver Ejemplos)
-            </button>
-        </div>
-
-        <!-- 2.a. Pantalla de Práctica 1 (Ejemplo Alto) -->
-        <div id="practice-screen-1" class="hidden">
-            <h2 class="text-2xl font-bold text-center text-main mb-4">Ejemplo 1: Muy de Acuerdo</h2>
-            <p class="text-lg text-secondary text-center mb-6">
-                Para la frase "Disfruto la música", si estuvieras <strong>muy de acuerdo</strong>, moverías la barra o escribirías <strong>94</strong>.
-            </p>
-            <p class="text-base text-subtle text-center mb-8">
-                Por favor, selecciona el número <strong>94</strong> para continuar.
-            </p>
-
-            <div class="flex flex-col items-center mb-6">
-                <input 
-                    type="number" 
-                    id="practice-input-1" 
-                    class="number-input-display mb-6" 
-                    min="1" 
-                    max="99" 
-                    value="50"
-                >
-                <input 
-                    type="range" 
-                    id="practice-slider-1" 
-                    min="1" 
-                    max="99" 
-                    value="50"
-                    class="w-full h-3 rounded-lg appearance-none cursor-pointer range-lg slider-track"
-                >
-                <div class="w-full flex justify-between text-sm text-subtle mt-2 px-1">
-                    <span>1 (Mín)</span>
-                    <span>99 (Máx)</span>
-                </div>
-            </div>
-
-            <p id="practice-feedback-1" class="text-center text-red-600 font-semibold h-6 mb-4"></p>
-
-            <button id="go-to-practice-2" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg text-xl font-semibold hover:bg-blue-700 transition-all shadow-lg btn-disabled" disabled>
-                Siguiente Ejemplo
-            </button>
-        </div>
-
-        <!-- 2.b. Pantalla de Práctica 2 (Ejemplo Bajo) -->
-        <div id="practice-screen-2" class="hidden">
-            <h2 class="text-2xl font-bold text-center text-main mb-4">Ejemplo 2: Muy en Desacuerdo</h2>
-            <p class="text-lg text-secondary text-center mb-6">
-                ¡Perfecto! Ahora, si estuvieras <strong>muy en desacuerdo</strong>, moverías la barra o escribirías <strong>9</strong>.
-            </p>
-            <p class="text-base text-subtle text-center mb-8">
-                Por favor, selecciona el número <strong>9</strong> para continuar.
-            </p>
-
-            <div class="flex flex-col items-center mb-6">
-                <input 
-                    type="number" 
-                    id="practice-input-2" 
-                    class="number-input-display mb-6" 
-                    min="1" 
-                    max="99" 
-                    value="50"
-                >
-                <input 
-                    type="range" 
-                    id="practice-slider-2" 
-                    min="1" 
-                    max="99" 
-                    value="50"
-                    class="w-full h-3 rounded-lg appearance-none cursor-pointer range-lg slider-track"
-                >
-                <div class="w-full flex justify-between text-sm text-subtle mt-2 px-1">
-                    <span>1 (Mín)</span>
-                    <span>99 (Máx)</span>
-                </div>
-            </div>
-
-            <p id="practice-feedback-2" class="text-center text-red-600 font-semibold h-6 mb-4"></p>
-
-            <button id="go-to-data-real" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg text-xl font-semibold hover:bg-blue-700 transition-all shadow-lg btn-disabled" disabled>
-                Ingresar Datos
-            </button>
-        </div>
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl p-6 md:p-10 border border-gray-200">
         
-        <!-- 3. Pantalla de Datos del Evaluado -->
-        <div id="data-screen" class="hidden">
-            <h2 class="text-2xl font-bold text-center text-main mb-6">Datos del Evaluado</h2>
-            <p class="text-subtle mb-6 text-center">Por favor, completa tus datos antes de comenzar.</p>
-            
-            <div class="flex items-center justify-center mb-6">
-                <input type="checkbox" id="anonymize-check" class="h-5 w-5 text-blue-600 rounded border-gray-500 bg-gray-600 focus:ring-blue-500">
-                <label for="anonymize-check" class="ml-3 text-base font-medium text-secondary">Usar alias anónimo</label>
+        <!-- VISTA 1: DATOS DEMOGRÁFICOS -->
+        <div id="view-setup" class="space-y-6">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Test de Frases Incompletas de Sacks</h1>
+                <p class="text-gray-500 mt-2">Versión Digital - Registro de Paciente</p>
             </div>
-
-            <form id="data-form" class="space-y-4">
-                
-                <div id="full-name-fields" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="first-name" class="block text-sm font-medium text-secondary mb-1">Nombre(s): <span class="text-red-600">*</span></label>
-                            <input type="text" id="first-name" class="form-input" required>
-                        </div>
-                        <div>
-                            <label for="last-name-p" class="block text-sm font-medium text-secondary mb-1">Apellido Paterno: <span class="text-red-600">*</span></label>
-                            <input type="text" id="last-name-p" class="form-input" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label for="last-name-m" class="block text-sm font-medium text-secondary mb-1">Apellido Materno:</label>
-                        <input type="text" id="last-name-m" class="form-input">
-                    </div>
-                </div>
-
-                <div id="alias-field" class="hidden">
-                    <label for="alias-name" class="block text-sm font-medium text-secondary mb-1">Alias (Opcional):</label>
-                    <input type="text" id="alias-name" class="form-input" placeholder="Ej. Participante 1">
-                </div>
-
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label for="age" class="block text-sm font-medium text-secondary mb-1">Edad: <span class="text-red-600">*</span></label>
-                    <input type="number" id="age" class="form-input" required>
-                    <p id="age-error" class="text-red-600 text-sm h-4 mt-1"></p>
+                    <label class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                    <input type="text" id="p-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" required>
                 </div>
-                
                 <div>
-                    <label for="gender-select" class="block text-sm font-medium text-secondary mb-1">Género: <span class="text-red-600">*</span></label>
-                    <select id="gender-select" class="form-input" required>
-                        <option value="" disabled selected>-- Selecciona una opción --</option>
-                        <option value="Masculino">Masculino</option>
+                    <label class="block text-sm font-medium text-gray-700">Edad</label>
+                    <input type="number" id="p-age" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Sexo</label>
+                    <select id="p-sex" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
                         <option value="Femenino">Femenino</option>
+                        <option value="Masculino">Masculino</option>
                         <option value="Otro">Otro</option>
                     </select>
                 </div>
-                
-                <div id="gender-other-field" class="hidden">
-                    <label for="gender-other-text" class="block text-sm font-medium text-secondary mb-1">Especifica género (opcional):</label>
-                    <input type="text" id="gender-other-text" class="form-input" placeholder="Ej. No binario, Fluido">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha de aplicación</label>
+                    <input type="date" id="p-date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" required>
                 </div>
+            </div>
 
-                <div class="pt-4">
-                    <button id="start-button" type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg text-xl font-semibold hover:bg-blue-700 transition-all shadow-lg">
-                        Comenzar Test
-                    </button>
-                </div>
-            </form>
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="fillTestData()" class="text-sm text-gray-500 hover:text-blue-600 underline font-medium transition no-print">🧪 Autocompletar para pruebas</button>
+                <button onclick="startTest()" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-medium transition">Iniciar Prueba</button>
+            </div>
         </div>
 
-        <!-- 4. Pantalla del Cuestionario -->
-        <div id="quiz-screen" class="hidden">
-            <!-- MODIFICADO: Clase .progress-track -->
-            <div class="w-full rounded-full h-2.5 mb-6 progress-track">
-                <div id="progress-bar" class="bg-blue-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <!-- VISTA 2: APLICACIÓN DEL TEST -->
+        <div id="view-test" class="hidden space-y-6">
+            <div class="border-b pb-4 mb-6 sticky top-0 bg-white z-10 pt-4">
+                <h2 class="text-2xl font-bold text-gray-900">Aplicación del Test</h2>
+                <div class="bg-blue-50 text-blue-800 p-4 rounded-md mt-4 text-sm border border-blue-200">
+                    <strong>INSTRUCCIONES:</strong> A continuación figuran sesenta frases incompletas. Lea cada una de ellas y complételas escribiendo lo primero que se le ocurra. Trabaje con la mayor rapidez posible. Si no puede completar una frase de inmediato, marque la casilla "Dejar para después" y vuelva a ella al final.
+                </div>
             </div>
-            <div class="mb-8">
-                <p id="question-text" class="text-2xl font-semibold text-center text-main" style="min-height: 3em;"></p>
-                <p id="question-counter" class="text-center text-subtle mt-2 font-medium"></p>
+
+            <div id="questions-container" class="space-y-6">
+                <!-- Preguntas inyectadas por JS -->
             </div>
-            <div id="options-container" class="mb-8"></div>
+
+            <div class="mt-8 pt-6 border-t flex justify-end">
+                <button onclick="finishTest()" class="bg-green-600 text-white px-8 py-3 rounded-md hover:bg-green-700 font-bold transition text-lg shadow-md">Finalizar y Ver Respuestas</button>
+            </div>
+        </div>
+
+        <!-- VISTA 3: REPORTE DE RESPUESTAS (SOLO FRASES) -->
+        <div id="view-eval" class="hidden space-y-8">
+            <div class="text-center border-b pb-6 no-print">
+                <h2 class="text-3xl font-bold text-gray-900">Respuestas del Paciente (SSCT)</h2>
+                <p class="text-gray-500 mt-2">Genera el PDF con las frases limpias listas para tu análisis clínico</p>
+                <button onclick="window.print()" class="mt-4 bg-gray-800 text-white px-6 py-3 rounded shadow hover:bg-gray-700 font-bold transition flex items-center justify-center mx-auto gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd" />
+                    </svg>
+                    Generar PDF
+                </button>
+            </div>
+
+            <!-- Ficha de identificación en impresión -->
+            <div class="bg-gray-50 p-4 border rounded-md">
+                <h3 class="text-lg font-bold mb-2 uppercase border-b pb-1">Ficha de Identificación</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <p><strong>Nombre:</strong> <span id="r-name"></span></p>
+                    <p><strong>Edad:</strong> <span id="r-age"></span></p>
+                    <p><strong>Sexo:</strong> <span id="r-sex"></span></p>
+                    <p><strong>Fecha:</strong> <span id="r-date"></span></p>
+                    <p class="col-span-2"><strong>Hora inicio:</strong> <span id="r-start"></span></p>
+                    <p class="col-span-2"><strong>Hora término:</strong> <span id="r-end"></span></p>
+                </div>
+            </div>
+
+            <!-- HOJA DE RESPUESTAS RAW -->
+            <div class="pt-4">
+                <h3 class="text-xl font-bold bg-gray-200 text-gray-800 p-3 rounded-t-md border border-gray-300 border-b-0">HOJA DE RESPUESTAS (1-60)</h3>
+                <div id="raw-answers-container" class="border border-gray-300 p-4 bg-white rounded-b-md grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                    <!-- Inyectado por JS -->
+                </div>
+            </div>
             
-            <div class="flex items-center gap-4">
-                <button id="back-button" class="w-1/3 bg-gray-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-gray-500 transition-all">
-                    Anterior
-                </button>
-                <button id="next-button" class="w-2/3 bg-blue-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-all">
-                    Siguiente
-                </button>
-            </div>
-        </div>
-
-        <!-- 5. Pantalla de Resultados -->
-        <div id="results-screen" class="hidden">
-            <h1 class="text-3xl font-bold text-center text-main mb-4">Test Completado</h1>
-            <p id="total-time-text" class="text-xl text-center text-subtle mb-8"></p>
-            <div class="mb-8">
-                <h2 class="text-xl font-semibold text-main mb-4 text-center">Perfil de Autoconcepto</h2>
-                <div class="relative max-w-lg mx-auto" style="height: 400px;">
-                    <canvas id="radar-chart"></canvas>
-                </div>
-            </div>
-            <!-- MODIFICADO: Clase .info-box -->
-            <div class="p-4 rounded-lg shadow-inner mb-6 max-h-96 overflow-y-auto info-box">
-                <h2 class="text-xl font-semibold text-main mb-4">Resultados Detallados:</h2>
-                <ul id="results-list" class="space-y-4"></ul>
-            </div>
-            <button id="export-button" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transition-all shadow-lg">
-                Exportar Resultados (CSV)
-            </button>
-        </div>
-
-        <!-- 6. Pantalla de Confirmación -->
-        <div id="confirm-screen" class="hidden">
-            <h1 class="text-3xl font-bold text-center text-main mb-6">Test Completado</h1>
-            <p class="text-lg text-secondary text-center mb-8">
-                Has respondido las 30 preguntas. ¿Deseas finalizar el test para ver tus resultados?
-            </p>
-            <div class="space-y-4">
-                <button id="finish-button" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg text-xl font-semibold hover:bg-green-700 transition-all shadow-lg">
-                    Finalizar y Ver Resultados
-                </button>
-                <button id="go-back-button" class="w-full bg-gray-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-gray-500 transition-all">
-                    Regresar a la última pregunta
+            <div class="text-center mt-8 no-print">
+                <button onclick="window.print()" class="bg-blue-600 text-white px-8 py-3 rounded shadow-lg hover:bg-blue-700 font-bold transition text-lg">
+                    Generar PDF
                 </button>
             </div>
         </div>
 
     </div>
-
-    <!-- Modal de Finalización -->
-    <div id="completion-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay hidden">
-        <div class="max-w-lg w-full p-6 sm:p-8 rounded-xl shadow-2xl text-center modal-container">
-            <h2 class="text-2xl font-bold text-main mb-4">¡Test Finalizado!</h2>
-            <p class="text-lg text-secondary mb-6">
-                Muchas gracias por su participación.
-            </p>
-            <p class="text-base text-subtle mb-8">
-                Para terminar, por favor baje en la página de resultados y presione el botón verde 
-                <strong class="text-green-500">"Exportar Resultados (CSV)"</strong>. 
-                <br><br>
-                Entregue ese archivo a su aplicador.
-            </p>
-
-            <div class="border-t border-gray-600 pt-4 mt-6">
-                <p class="text-xs text-gray-500 italic">
-                    <strong>Aviso:</strong> Los resultados mostrados no constituyen un diagnóstico psicológico. Su interpretación corresponde exclusivamente a un evaluador autorizado.
-                </p>
-            </div>
-
-            <button id="close-modal-button" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-all shadow-lg mt-6">
-                Entendido
-            </button>
-        </div>
-    </div>
-
 
     <script>
-        // --- 1. Definición del Test (Reactivos AF5) ---
+        // Datos brutos del test
         const questions = [
-            { id: "Q1", text: "Hago bien los trabajos escolares (profesionales)", dimension: 'academico', inverted: false },
-            { id: "Q6", text: "Mis superiores (profesores) me consideran un buen trabajador", dimension: 'academico', inverted: false },
-            { id: "Q11", text: "Trabajo mucho en clase (en el trabajo)", dimension: 'academico', inverted: false },
-            { id: "Q16", text: "Mis superiores (profesores) me estiman", dimension: 'academico', inverted: false },
-            { id: "Q21", text: "Soy un buen trabajador (estudiante)", dimension: 'academico', inverted: false },
-            { id: "Q26", text: "Mis profesores (superiores) me consideran inteligente y trabajador", dimension: 'academico', inverted: false },
-            { id: "Q2", text: "Hago fácilmente amigos", dimension: 'social', inverted: false },
-            { id: "Q7", text: "Soy una persona amigable", dimension: 'social', inverted: false },
-            { id: "Q12", text: "Es difícil para mí hacer amigos", dimension: 'social', inverted: true },
-            { id: "Q17", text: "Soy una persona alegre", dimension: 'social', inverted: false },
-            { id: "Q22", text: "Me cuesta hablar con desconocidos", dimension: 'social', inverted: true },
-            { id: "Q27", text: "Tengo muchos amigos", dimension: 'social', inverted: false },
-            { id: "Q3", text: "Tengo miedo de algunas cosas", dimension: 'emocional', inverted: true },
-            { id: "Q8", text: "Muchas cosas me ponen nervioso", dimension: 'emocional', inverted: false },
-            { id: "Q13", text: "Me asusto con facilidad", dimension: 'emocional', inverted: false },
-            { id: "Q18", text: "Cuando los mayores me dicen algo me pongo muy nervioso", dimension: 'emocional', inverted: false },
-            { id: "Q23", text: "Me pongo nervioso cuando me pregunta el profesor (superior)", dimension: 'emocional', inverted: false },
-            { id: "Q28", text: "Me siento nervioso", dimension: 'emocional', inverted: false },
-            { id: "Q4", text: "Soy muy criticado en casa", dimension: 'familiar', inverted: false },
-            { id: "Q9", text: "Me siento feliz en casa", dimension: 'familiar', inverted: false },
-            { id: "Q14", text: "Mi familia está decepcionada de mí", dimension: 'familiar', inverted: true },
-            { id: "Q19", text: "Mi familia me ayudaría en cualquier tipo de problemas", dimension: 'familiar', inverted: false },
-            { id: "Q24", text: "Mis padres me dan confianza", dimension: 'familiar', inverted: false },
-            { id: "Q29", text: "Me siento querido por mis padres", dimension: 'familiar', inverted: false },
-            { id: "Q5", text: "Me cuido físicamente", dimension: 'fisico', inverted: false },
-            { id: "Q10", text: "Me buscan para realizar actividades deportivas", dimension: 'fisico', inverted: false },
-            { id: "Q15", text: "Me considero elegante", dimension: 'fisico', inverted: false },
-            { id: "Q20", text: "Me gusta como soy físicamente", dimension: 'fisico', inverted: false },
-            { id: "Q25", text: "Soy bueno haciendo deporte", dimension: 'fisico', inverted: false },
-            { id: "Q30", text: "Soy una persona atractiva", dimension: 'fisico', inverted: false }
+            "Pienso que mi padre rara vez",
+            "Cuando llevo las de perder",
+            "Siempre quise",
+            "Si yo tuviera autoridad",
+            "El futuro me parece",
+            "Los hombres que son mis superiores",
+            "Sé que es tonto, pero tengo miedo de",
+            "Pienso que un verdadero amigo",
+            "Cuando era niño",
+            "Mi idea de una mujer/hombre perfect@ es",
+            "Cuando veo un hombre y una mujer juntos",
+            "Comparada con la mayoría de las familias, la mía",
+            "En el trabajo me llevo mejor con",
+            "Mi madre",
+            "Haría cualquier cosa por olvidar la vez que",
+            "Ojalá mi padre",
+            "Creo que tengo capacidad para",
+            "Sería completamente feliz si",
+            "Si tuviera gente trabajando para mí",
+            "Anhelo",
+            "En la escuela, mis maestros",
+            "La mayoría de mis amigos no saben que tengo miedo de",
+            "No me gusta la gente que",
+            "Antes de esa catástrofe, yo",
+            "Creo que la mayoría de las mujeres / hombres",
+            "Mi opinión sobre la vida matrimonial es",
+            "Mi familia me trata como",
+            "Las personas con las que trabajo son",
+            "Mi madre y yo",
+            "Mi mayor error fue",
+            "Quisiera que mi padre",
+            "Mi mayor debilidad es",
+            "Mi ambición secreta en la vida",
+            "La gente que trabaja para mí",
+            "Algún día yo",
+            "Cuando veo venir a mi jefe",
+            "Quisiera perder el temor de",
+            "La gente que más me gusta",
+            "Si fuera joven otra vez",
+            "Creo que la mayoría de las mujeres / hombres",
+            "Si tuviera relaciones sexuales",
+            "La mayoría de las familias que conozco",
+            "Me gusta trabajar con personas que",
+            "Creo que la mayoría de las madres",
+            "Cuando era más joven, me sentía culpable por",
+            "Siento que mi padre es",
+            "Cuando la suerte me es adversa",
+            "Cuando doy órdenes a los demás yo",
+            "Lo que más quiero de la vida",
+            "Cuando sea más viejo",
+            "Las personas a las que considero mis superiores",
+            "Mis temores me obligan a veces a",
+            "Cuando yo no estoy cerca, mis amigos",
+            "Mi recuerdo infantil más vívido",
+            "Lo que menos me gusta en las mujeres / hombres",
+            "Mi vida sexual",
+            "Cuando era niño, mi familia",
+            "Las personas que trabajan conmigo habitualmente",
+            "Me gusta mi madre, pero",
+            "Lo peor que hice hasta ahora"
         ];
 
-        // --- 2. Variables de Estado ---
-        let currentQuestionIndex = 0;
-        let testStartTime = 0;
-        let testStartDate = "";
-        let questionStartTime = 0;
-        let results = [];
-        let selectedAnswer = 50; 
-        let participantData = {};
+        let answers = new Array(60).fill("");
+        let startTime = null;
+        let endTime = null;
 
-        // --- 3. Referencias a Elementos del DOM ---
-        const startScreen = document.getElementById('start-screen');
-        const dataScreen = document.getElementById('data-screen');
-        const quizScreen = document.getElementById('quiz-screen');
-        const resultsScreen = document.getElementById('results-screen');
-        
-        const consentCheck = document.getElementById('consent-check');
-        
-        const practiceScreen1 = document.getElementById('practice-screen-1');
-        const practiceScreen2 = document.getElementById('practice-screen-2');
-        const goToPractice1Button = document.getElementById('go-to-practice-1');
-        const goToPractice2Button = document.getElementById('go-to-practice-2');
-        const goToDataRealButton = document.getElementById('go-to-data-real');
-        
-        const dataForm = document.getElementById('data-form');
-        const startButton = document.getElementById('start-button');
+        // Inicializar fecha de hoy
+        document.getElementById('p-date').valueAsDate = new Date();
 
-        const anonymizeCheck = document.getElementById('anonymize-check');
-        const fullNameFields = document.getElementById('full-name-fields');
-        const aliasField = document.getElementById('alias-field');
-        const firstNameInput = document.getElementById('first-name');
-        const lastNamePInput = document.getElementById('last-name-p');
-        const lastNameMInput = document.getElementById('last-name-m');
-        const aliasInput = document.getElementById('alias-name');
-        const ageInput = document.getElementById('age'); 
-        
-        const genderSelect = document.getElementById('gender-select');
-        const genderOtherField = document.getElementById('gender-other-field');
-        const genderOtherText = document.getElementById('gender-other-text');
-        
-        const nextButton = document.getElementById('next-button');
-        const exportButton = document.getElementById('export-button');
-        
-        const completionModal = document.getElementById('completion-modal');
-        const closeModalButton = document.getElementById('close-modal-button');
-        
-        const confirmScreen = document.getElementById('confirm-screen');
-        const finishButton = document.getElementById('finish-button');
-        const goBackButton = document.getElementById('go-back-button');
-        const backButton = document.getElementById('back-button');
-        
-        const questionText = document.getElementById('question-text');
-        const questionCounter = document.getElementById('question-counter');
-        const optionsContainer = document.getElementById('options-container');
-        const progressBar = document.getElementById('progress-bar');
-        
-        const resultsList = document.getElementById('results-list');
-        const totalTimeText = document.getElementById('total-time-text');
-
-        // --- 4. Funciones Principales ---
-        
-        function validateAndSync(value, inputEl, sliderEl) {
-            let numValue = parseInt(value, 10);
-            if (isNaN(numValue)) numValue = 1;
-            else if (numValue > 99) numValue = 99;
-            else if (numValue < 1) numValue = 1;
-            inputEl.value = numValue;
-            sliderEl.value = numValue;
-            return numValue;
-        }
-
-        function updateFeedbackVisuals(value, inputEl, sliderEl) {
-            const colorRemove = [
-                'text-red-600', 'border-red-600', 'accent-red-600',
-                'text-gray-500', 'border-gray-500', 'accent-gray-500',
-                'text-blue-600', 'border-blue-600', 'accent-blue-600'
-            ];
-            inputEl.classList.remove(...colorRemove);
-            sliderEl.classList.remove(...colorRemove);
-
-            if (value <= 33) {
-                inputEl.classList.add('text-red-600', 'border-red-600');
-                sliderEl.classList.add('accent-red-600');
-            } else if (value <= 66) {
-                inputEl.classList.add('text-gray-500', 'border-gray-500');
-                sliderEl.classList.add('accent-gray-500');
-            } else {
-                inputEl.classList.add('text-blue-600', 'border-blue-600');
-                sliderEl.classList.add('accent-blue-600');
-            }
-        }
-
-        function showDataScreen() {
-            practiceScreen2.classList.add('hidden');
-            startScreen.classList.add('hidden');
-            dataScreen.classList.remove('hidden');
-        }
-
-        function showPractice1() {
-            startScreen.classList.add('hidden');
-            practiceScreen1.classList.remove('hidden');
-            const slider = document.getElementById('practice-slider-1');
-            const input = document.getElementById('practice-input-1');
-            const feedback = document.getElementById('practice-feedback-1');
-            updateFeedbackVisuals(50, input, slider);
-            const checkPractice1 = (value) => {
-                if (value === 94) {
-                    goToPractice2Button.classList.remove('btn-disabled');
-                    goToPractice2Button.disabled = false;
-                    feedback.textContent = "¡Exacto!";
-                    feedback.classList.remove('text-red-600');
-                    feedback.classList.add('text-green-600');
-                } else {
-                    goToPractice2Button.classList.add('btn-disabled');
-                    goToPractice2Button.disabled = true;
-                    feedback.textContent = "Mueve la barra o escribe 94";
-                    feedback.classList.add('text-red-600');
-                    feedback.classList.remove('text-green-600');
-                }
-            };
-            slider.addEventListener('input', (e) => {
-                const val = parseInt(e.target.value, 10); input.value = val;
-                checkPractice1(val); updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('input', (e) => {
-                let val = parseInt(e.target.value, 10); if (isNaN(val)) return;
-                if (val > 99) { val = 99; e.target.value = 99; }
-                if (val < 0) { val = 1; e.target.value = 1; }
-                slider.value = val; checkPractice1(val); updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('blur', (e) => {
-                const val = validateAndSync(e.target.value, input, slider);
-                checkPractice1(val); updateFeedbackVisuals(val, input, slider);
-            });
-        }
-
-        function showPractice2() {
-            practiceScreen1.classList.add('hidden');
-            practiceScreen2.classList.remove('hidden');
-            const slider = document.getElementById('practice-slider-2');
-            const input = document.getElementById('practice-input-2');
-            const feedback = document.getElementById('practice-feedback-2');
-            updateFeedbackVisuals(50, input, slider);
-            const checkPractice2 = (value) => {
-                if (value === 9) {
-                    goToDataRealButton.classList.remove('btn-disabled');
-                    goToDataRealButton.disabled = false;
-                    feedback.textContent = "¡Perfecto!";
-                    feedback.classList.remove('text-red-600');
-                    feedback.classList.add('text-green-600');
-                } else {
-                    goToDataRealButton.classList.add('btn-disabled');
-                    goToDataRealButton.disabled = true;
-                    feedback.textContent = "Mueve la barra o escribe 9";
-                    feedback.classList.add('text-red-600');
-                    feedback.classList.remove('text-green-600');
-                }
-            };
-            slider.addEventListener('input', (e) => {
-                const val = parseInt(e.target.value, 10); input.value = val;
-                checkPractice2(val); updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('input', (e) => {
-                let val = parseInt(e.target.value, 10); if (isNaN(val)) return;
-                if (val > 99) { val = 99; e.target.value = 99; }
-                if (val < 0) { val = 1; e.target.value = 1; } 
-                slider.value = val; checkPractice2(val); updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('blur', (e) => {
-                const val = validateAndSync(e.target.value, input, slider);
-                checkPractice2(val); updateFeedbackVisuals(val, input, slider);
-            });
-        }
-
-        function startQuiz(event) {
-            event.preventDefault(); 
+        // Función para autocompletar todo y probar rápido
+        function fillTestData() {
+            document.getElementById('p-name').value = "Sujeto de Prueba Automática";
+            document.getElementById('p-age').value = "30";
+            document.getElementById('p-sex').value = "Masculino";
             
-            let participantName = "";
-            if (anonymizeCheck.checked) {
-                // Modo anónimo
-                participantName = aliasInput.value.trim();
-                if (participantName === "") {
-                    participantName = "Anónimo";
-                }
-            } else {
-                // Modo nombre completo
-                const firstName = firstNameInput.value.trim();
-                const lastNameP = lastNamePInput.value.trim();
-                const lastNameM = lastNameMInput.value.trim();
-                participantName = `${firstName} ${lastNameP} ${lastNameM}`.trim();
-            }
+            startTest();
 
-            let genderValue = genderSelect.value;
-            if (genderValue === 'Otro') {
-                const otherGender = genderOtherText.value.trim();
-                if (otherGender !== "") {
-                    genderValue = otherGender;
+            for (let i = 0; i < 60; i++) {
+                const dummyAnswer = `Respuesta de prueba ítem ${i + 1}`;
+                const input = document.getElementById(`ans-${i}`);
+                if (input) {
+                    input.value = dummyAnswer;
+                    updateAnswer(i, dummyAnswer);
                 }
             }
-
-            participantData = {
-                name: participantName,
-                age: document.getElementById('age').value,
-                gender: genderValue
-            };
-
-            const now = new Date();
-            testStartTime = now.getTime();
-            testStartDate = now.toLocaleString('es-ES', { dateStyle: 'full', timeStyle: 'medium' });
             
-            currentQuestionIndex = 0;
-            results = [];
-            dataScreen.classList.add('hidden');
-            quizScreen.classList.remove('hidden');
-            showQuestion(currentQuestionIndex);
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 100);
         }
 
-        function showQuestion(index, prevAnswer = 50) {
-            selectedAnswer = prevAnswer; 
-            nextButton.classList.remove('btn-disabled'); 
-            nextButton.disabled = false;
+        function startTest() {
+            const name = document.getElementById('p-name').value;
+            const age = document.getElementById('p-age').value;
             
-            if (index === 0) {
-                backButton.classList.add('hidden'); 
-            } else {
-                backButton.classList.remove('hidden');
-            }
-            
-            if (index === questions.length - 1) {
-                nextButton.textContent = "Finalizar Test"; 
-            } else {
-                nextButton.textContent = "Siguiente";
-            }
-            
-            const question = questions[index];
-            questionText.textContent = question.text;
-            questionCounter.textContent = `Pregunta ${index + 1} de ${questions.length}`;
-            const progressPercent = ((index + 1) / questions.length) * 100;
-            progressBar.style.width = `${progressPercent}%`;
-            optionsContainer.innerHTML = `
-                <div class="flex flex-col items-center">
-                    <label for="answer-input" class="block text-sm font-medium text-subtle mb-4 text-center">
-                        Mueve la barra o escribe tu respuesta (1-99):
-                    </label>
-                    <input type="number" id="answer-input" class="number-input-display mb-6" min="1" max="99" value="${selectedAnswer}">
-                    <input type="range" id="answer-slider" name="answer" min="1" max="99" value="${selectedAnswer}"
-                           class="w-full h-3 rounded-lg appearance-none cursor-pointer range-lg slider-track" required>
-                    <div class="w-full flex justify-between text-sm text-subtle mt-2 px-1">
-                        <span>1 (Mín)</span>
-                        <span>99 (Máx)</span>
-                    </div>
-                </div>
-            `;
-            const slider = document.getElementById('answer-slider');
-            const input = document.getElementById('answer-input');
-            updateFeedbackVisuals(selectedAnswer, input, slider);
-            
-            slider.addEventListener('input', (e) => {
-                const val = parseInt(e.target.value, 10);
-                input.value = val; selectedAnswer = val;
-                updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('input', (e) => {
-                let val = parseInt(e.target.value, 10);
-                if (isNaN(val)) {
-                    selectedAnswer = 50; slider.value = 50;
-                    updateFeedbackVisuals(50, input, slider);
-                    return;
-                }
-                if (val > 99) { val = 99; e.target.value = 99; }
-                if (val < 0) { val = 1; e.target.value = 1; }
-                slider.value = val; selectedAnswer = val;
-                updateFeedbackVisuals(val, input, slider);
-            });
-            input.addEventListener('blur', (e) => {
-                const val = validateAndSync(e.target.value, input, slider);
-                selectedAnswer = val; updateFeedbackVisuals(val, input, slider);
-            });
-            input.focus();
-            input.select();
-            questionStartTime = Date.now();
-        }
-
-        function saveAnswerAndContinue() {
-            if (isNaN(selectedAnswer) || selectedAnswer < 1) selectedAnswer = 1;
-            const responseTimeMs = Date.now() - questionStartTime;
-            const questionData = questions[currentQuestionIndex];
-            results.push({
-                id: questionData.id,
-                question: questionData.text,
-                answerText: String(selectedAnswer).padStart(2, '0'),
-                answerValue: selectedAnswer,
-                timeMs: responseTimeMs,
-                dimension: questionData.dimension, 
-                inverted: questionData.inverted 
-            });
-            currentQuestionIndex++;
-            
-            if (currentQuestionIndex < questions.length) {
-                showQuestion(currentQuestionIndex);
-            } else {
-                quizScreen.classList.add('hidden');
-                confirmScreen.classList.remove('hidden');
-            }
-        }
-
-        function nextQuestion() {
-            const minResponseTime = 1500; // 1.5 segundos mínimo
-            const actualTime = Date.now() - questionStartTime;
-        
-            if (actualTime < minResponseTime) {
-                nextButton.disabled = true;
-                nextButton.classList.add('btn-disabled');
-                setTimeout(() => {
-                    saveAnswerAndContinue();
-                }, minResponseTime - actualTime);
+            if(!name || !age) {
+                alert("Por favor llena los datos de identificación primero.");
                 return;
             }
-            saveAnswerAndContinue();
+
+            document.getElementById('view-setup').classList.add('hidden');
+            document.getElementById('view-test').classList.remove('hidden');
+            
+            startTime = new Date();
+            renderQuestions();
         }
 
-        function previousQuestion() {
-            if (currentQuestionIndex > 0) {
-                const lastResult = results.pop();
-                currentQuestionIndex--;
-                showQuestion(currentQuestionIndex, lastResult.answerValue);
-            }
-        }
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
 
-        function showResults() {
-            confirmScreen.classList.add('hidden');
-            quizScreen.classList.add('hidden');
-            resultsScreen.classList.remove('hidden');
-
-            const totalTimeMs = Date.now() - testStartTime;
-            totalTimeText.textContent = `Tiempo Total: ${formatTime(totalTimeMs)}`;
-            try {
-                const dimensionScores = calculateDimensionScores(results);
-                renderRadarChart(dimensionScores);
-            } catch (error) {
-                console.error("Error al renderizar el gráfico:", error);
-            }
-
-            resultsList.innerHTML = '';
-            results.forEach(result => {
-                const li = document.createElement('li');
-                // MODIFICADO: Clases de texto oscuro
-                li.className = "pb-4 border-b border-gray-700 last:border-b-0";
-                li.innerHTML = `
-                    <p class="font-semibold text-secondary">${result.id}: ${result.question}</p>
-                    <p class="text-blue-500"><strong>Respuesta:</strong> ${result.answerText}</p>
-                    <p class="text-sm text-subtle"><strong>Tiempo:</strong> ${(result.timeMs / 1000).toFixed(2)} segundos</p>
+            questions.forEach((q, index) => {
+                const qNum = index + 1;
+                const div = document.createElement('div');
+                div.className = "bg-white p-4 rounded border shadow-sm flex flex-col md:flex-row md:items-center gap-4 transition-colors duration-200";
+                div.id = `q-block-${qNum}`;
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0 font-bold text-lg text-blue-800 w-8">${qNum}.</div>
+                    <div class="flex-grow flex flex-col md:flex-row gap-2 items-start md:items-center w-full">
+                        <span class="text-gray-800 font-medium whitespace-nowrap">${q}</span>
+                        <input type="text" id="ans-${index}" 
+                            class="w-full border-b border-gray-400 focus:border-blue-600 focus:ring-0 outline-none px-2 py-1 bg-transparent" 
+                            autocomplete="off"
+                            oninput="updateAnswer(${index}, this.value)">
+                    </div>
+                    <div class="flex-shrink-0 flex items-center mt-2 md:mt-0">
+                        <input type="checkbox" id="skip-${index}" class="mr-2 h-4 w-4 text-blue-600 rounded" onchange="toggleSkip(${index}, this.checked)">
+                        <label for="skip-${index}" class="text-xs text-gray-500 cursor-pointer">Dejar para después</label>
+                    </div>
                 `;
-                resultsList.appendChild(li);
+                container.appendChild(div);
             });
-
-            setTimeout(() => {
-                completionModal.classList.remove('hidden');
-                completionModal.querySelector('.modal-container').classList.add('modal-visible');
-            }, 300); 
         }
-        
-        function calculateDimensionScores(resultsData) {
-            const totals = { academico: 0, social: 0, emocional: 0, familiar: 0, fisico: 0 };
-            const counts = { academico: 0, social: 0, emocional: 0, familiar: 0, fisico: 0 };
-            
-            resultsData.forEach(r => {
-                const dimension = r.dimension;
-                if (dimension) {
-                    const score = r.inverted ? (100 - r.answerValue) : r.answerValue;
-                    totals[dimension] += score;
-                    counts[dimension]++;
+
+        function updateAnswer(index, val) {
+            answers[index] = val;
+            const block = document.getElementById(`q-block-${index + 1}`);
+            if (val.trim() !== "") {
+                block.classList.add('bg-blue-50');
+                document.getElementById(`skip-${index}`).checked = false;
+            } else {
+                block.classList.remove('bg-blue-50');
+            }
+        }
+
+        function toggleSkip(index, isChecked) {
+            const block = document.getElementById(`q-block-${index + 1}`);
+            if (isChecked) {
+                block.classList.add('bg-yellow-50');
+                block.classList.remove('bg-blue-50');
+            } else {
+                block.classList.remove('bg-yellow-50');
+                if (answers[index].trim() !== "") {
+                    block.classList.add('bg-blue-50');
                 }
-            });
-
-            const averages = {};
-            for (const key in totals) {
-                averages[key] = (counts[key] > 0) ? totals[key] / counts[key] : 0;
             }
-            return averages;
         }
 
-        function renderRadarChart(scoreData) {
-            const ctx = document.getElementById('radar-chart').getContext('2d');
-            if (window.myRadarChart) window.myRadarChart.destroy(); 
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function finishTest() {
+            const emptyCount = answers.filter(a => a.trim() === "").length;
+            if (emptyCount > 0) {
+                const confirmFinish = confirm(`Aún hay ${emptyCount} frases sin completar. ¿Seguro que deseas finalizar y ver las respuestas?`);
+                if (!confirmFinish) return;
+            }
+
+            endTime = new Date();
+
+            document.getElementById('r-name').innerText = document.getElementById('p-name').value;
+            document.getElementById('r-age').innerText = document.getElementById('p-age').value;
+            document.getElementById('r-sex').innerText = document.getElementById('p-sex').value;
+            document.getElementById('r-date').innerText = document.getElementById('p-date').value;
+            document.getElementById('r-start').innerText = formatTime(startTime);
+            document.getElementById('r-end').innerText = formatTime(endTime);
+
+            document.getElementById('view-test').classList.add('hidden');
+            document.getElementById('view-eval').classList.remove('hidden');
+
+            renderRawAnswers();
+        }
+
+        function renderRawAnswers() {
+            const container = document.getElementById('raw-answers-container');
+            container.innerHTML = '';
             
-            // MODIFICADO: Añadir colores de texto para modo oscuro
-            const textColor = '#e5e7eb'; // text-gray-200
-            
-            window.myRadarChart = new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Académico', 'Social', 'Emocional', 'Familiar', 'Físico'],
-                    datasets: [{
-                        label: 'Puntuación Media (1-99)',
-                        data: [
-                            scoreData.academico, scoreData.social, scoreData.emocional,
-                            scoreData.familiar, scoreData.fisico
-                        ],
-                        fill: true,
-                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                        borderColor: 'rgb(59, 130, 246)',
-                        pointBackgroundColor: 'rgb(59, 130, 246)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgb(59, 130, 246)'
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: { display: true, color: 'rgba(255, 255, 255, 0.2)' }, // Líneas de ángulo tenues
-                            suggestedMin: 0, suggestedMax: 100,
-                            pointLabels: { font: { size: 14, weight: 'bold' }, color: textColor }, // Etiquetas (Académico, etc.)
-                            ticks: {
-                                backdropColor: 'rgba(31, 41, 55, 0.75)', // bg-gray-800
-                                backdropPadding: 4, 
-                                font: { weight: 'bold' },
-                                color: textColor // Números (0, 25, 50...)
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)' // Telaraña
-                            }
-                        }
-                    },
-                    plugins: { 
-                        legend: { 
-                            position: 'top',
-                            labels: {
-                                color: textColor // Leyenda
-                            }
-                        } 
-                    }
-                }
+            questions.forEach((q, i) => {
+                const ansStr = answers[i].trim() === "" ? "<span class='text-red-500 italic'>[Omisión]</span>" : `<span class="font-bold text-blue-800">${answers[i]}</span>`;
+                const div = document.createElement('div');
+                div.className = "flex items-start break-inside-avoid border-b border-gray-100 pb-1";
+                div.innerHTML = `<span class="w-6 text-gray-400 font-mono text-xs pt-0.5 shrink-0">${i+1}.</span><div class="flex-grow">${q} ${ansStr}</div>`;
+                container.appendChild(div);
             });
         }
-        
-        function escapeCSV(str) {
-            if (typeof str !== 'string' && typeof str !== 'number') return str;
-            str = String(str);
-            if (str.includes(';') || str.includes('\n') || str.includes('"')) {
-                return `"${str.replace(/"/g, '""')}"`;
-            }
-            return str;
-        }
-
-        function exportResults() {
-            let csvContent = "data:text/csv;charset=utf-8,";
-            
-            csvContent += "Datos del Evaluado\n";
-            csvContent += `Nombre;${escapeCSV(participantData.name)}\n`;
-            csvContent += `Edad;${escapeCSV(participantData.age)}\n`;
-            csvContent += `Genero;${escapeCSV(participantData.gender)}\n`;
-            csvContent += `Fecha de Realizacion;${escapeCSV(testStartDate)}\n`;
-            
-            const totalTimeMs = Date.now() - testStartTime;
-            const totalTimeFormatted = formatTime(totalTimeMs);
-            csvContent += `Tiempo Total (MM:SS);${totalTimeFormatted}\n`;
-            csvContent += `Tiempo Total (ms);${totalTimeMs}\n\n`;
-
-            csvContent += "ID Reactivo;Pregunta;Dimension;Invertida;Respuesta (Valor);Puntuacion Calculada;Tiempo (ms)\n";
-            results.forEach(result => {
-                const score = result.inverted ? (100 - result.answerValue) : result.answerValue;
-                const row = [
-                    escapeCSV(result.id), escapeCSV(result.question), escapeCSV(result.dimension),
-                    escapeCSV(result.inverted), escapeCSV(result.answerValue), escapeCSV(score),
-                    escapeCSV(result.timeMs)
-                ].join(';');
-                csvContent += row + "\n";
-            });
-
-            const dimensionScores = calculateDimensionScores(results);
-            csvContent += "\n";
-            csvContent += "Puntuaciones Medias (1-99)\n";
-            csvContent += `Academico;${escapeCSV(dimensionScores.academico.toFixed(2))}\n`;
-            csvContent += `Social;${escapeCSV(dimensionScores.social.toFixed(2))}\n`;
-            csvContent += `Emocional;${escapeCSV(dimensionScores.emocional.toFixed(2))}\n`;
-            csvContent += `Familiar;${escapeCSV(dimensionScores.familiar.toFixed(2))}\n`;
-            csvContent += `Fisico;${escapeCSV(dimensionScores.fisico.toFixed(2))}\n`;
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "resultados_af5_con_perfil.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function formatTime(ms) {
-            const totalSeconds = Math.floor(ms / 1000);
-            const minutes = Math.floor(totalSeconds / 60);
-            const seconds = totalSeconds % 60;
-            return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-        }
-        
-        // --- 5. Event Listeners ---
-        
-        consentCheck.addEventListener('input', () => {
-            if (consentCheck.checked) {
-                goToPractice1Button.classList.remove('btn-disabled');
-                goToPractice1Button.disabled = false;
-            } else {
-                goToPractice1Button.classList.add('btn-disabled');
-                goToPractice1Button.disabled = true;
-            }
-        });
-
-        ageInput.addEventListener('blur', (e) => {
-            const ageError = document.getElementById('age-error');
-            let age = parseInt(e.target.value);
-            if (isNaN(age) && e.target.value.trim() !== "") age = 0; 
-
-            if ((age < 1 || age > 120) && e.target.value.trim() !== "") {
-                e.target.value = ''; 
-                ageError.textContent = 'Edad debe ser entre 1-120.';
-            } else {
-                ageError.textContent = ''; 
-            }
-        });
-
-        anonymizeCheck.addEventListener('input', () => {
-            if (anonymizeCheck.checked) {
-                fullNameFields.classList.add('hidden');
-                aliasField.classList.remove('hidden');
-                firstNameInput.required = false;
-                lastNamePInput.required = false;
-            } else {
-                fullNameFields.classList.remove('hidden');
-                aliasField.classList.add('hidden');
-                firstNameInput.required = true;
-                lastNamePInput.required = true;
-            }
-        });
-
-        genderSelect.addEventListener('input', () => {
-            if (genderSelect.value === 'Otro') {
-                genderOtherField.classList.remove('hidden');
-            } else {
-                genderOtherField.classList.add('hidden');
-                genderOtherText.value = ''; 
-            }
-        });
-
-        // Flujo de botones
-        goToPractice1Button.addEventListener('click', showPractice1);
-        goToPractice2Button.addEventListener('click', showPractice2);
-        goToDataRealButton.addEventListener('click', showDataScreen);
-        
-        // Listeners principales
-        dataForm.addEventListener('submit', startQuiz);
-        nextButton.addEventListener('click', nextQuestion);
-        backButton.addEventListener('click', previousQuestion); 
-        
-        // Listeners de la pantalla de confirmación (NUEVOS)
-        finishButton.addEventListener('click', showResults);
-        goBackButton.addEventListener('click', () => {
-            confirmScreen.classList.add('hidden');
-            quizScreen.classList.remove('hidden');
-            previousQuestion(); 
-        });
-        
-        exportButton.addEventListener('click', function() {
-            exportResults();
-            
-            this.textContent = '✓ Descargado';
-            this.disabled = true;
-            
-            setTimeout(() => {
-                this.textContent = 'Exportar Resultados (CSV)';
-                this.disabled = false;
-            }, 2000);
-        });
-
-        // === Listeners del Modal ===
-        function closeModal() {
-            const modalContainer = completionModal.querySelector('.modal-container');
-            modalContainer.classList.remove('modal-visible'); 
-            
-            setTimeout(() => {
-                completionModal.classList.add('hidden');
-            }, 300); 
-        }
-
-        closeModalButton.addEventListener('click', closeModal);
-        completionModal.addEventListener('click', (e) => {
-            if (e.target === completionModal) {
-                closeModal();
-            }
-        });
-
     </script>
 </body>
 </html>
